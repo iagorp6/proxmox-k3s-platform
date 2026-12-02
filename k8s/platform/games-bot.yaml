@@ -89,9 +89,11 @@ spec:
           resources:
             requests:
               cpu: 20m
-              memory: 96Mi
+              memory: 128Mi
             limits:
-              memory: 256Mi
+              # 2026-12-02: working set hit 90% of 256Mi after 5 days of uptime
+              # (ContainerMemoryNearLimit); 384Mi leaves room while the trend is checked
+              memory: 384Mi
           volumeMounts:
             - name: secrets
               mountPath: /etc/games-bot
