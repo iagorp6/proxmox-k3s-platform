@@ -1,6 +1,6 @@
 # Imagem do games-bot (ADR 0006): Python + discord.py, git/ssh para commitar a troca e kubectl para o
 # scripts/switch-game.py. Construída e escaneada pelo workflow games-bot-image, publicada no GHCR.
-FROM python:3.13-slim-trixie@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git openssh-client ca-certificates curl \
