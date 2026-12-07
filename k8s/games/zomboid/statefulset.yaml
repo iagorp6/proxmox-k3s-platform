@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: install
-          image: steamcmd/steamcmd:latest@sha256:fb3ad49aa3a8f443b473e732847d62455b9c5437bd75c93526baf1c2b699f6c9
+          image: steamcmd/steamcmd:latest@sha256:114db7a82334906a3222f6bb83b2371ef2776a97c9711821b6a35fda2e3c0d2b
           command: ["/bin/bash", "/scripts/install.sh"]
           securityContext:
             allowPrivilegeEscalation: false
@@ -48,7 +48,7 @@ spec:
               mountPath: /scripts
       containers:
         - name: server
-          image: steamcmd/steamcmd:latest@sha256:fb3ad49aa3a8f443b473e732847d62455b9c5437bd75c93526baf1c2b699f6c9
+          image: steamcmd/steamcmd:latest@sha256:114db7a82334906a3222f6bb83b2371ef2776a97c9711821b6a35fda2e3c0d2b
           command: ["/bin/bash", "/scripts/start.sh"]
           securityContext:
             runAsNonRoot: true
