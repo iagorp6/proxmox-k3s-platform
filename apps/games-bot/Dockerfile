@@ -7,7 +7,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # kubectl: mesma versão e SHA-256 do platform/defaults.yaml (o render-games.py --check confere)
-RUN curl -fsSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl \
+RUN curl -fsSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl \
  && echo "9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c  /usr/local/bin/kubectl" | sha256sum -c - \
  && chmod 0755 /usr/local/bin/kubectl
 

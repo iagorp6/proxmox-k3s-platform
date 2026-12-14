@@ -83,7 +83,7 @@ spec:
               args:
                 - |
                   set -e
-                  curl -fsSLo /tmp/kubectl https://dl.k8s.io/release/v1.37.3/bin/linux/amd64/kubectl
+                  curl -fsSLo /tmp/kubectl https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl
                   # mesmo SHA-256 de platform/defaults.yaml (o render-games.py --check confere que os dois batem)
                   echo '9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c  /tmp/kubectl' | sha256sum -c -
                   chmod +x /tmp/kubectl
