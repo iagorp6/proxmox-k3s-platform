@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Daily validation of main: catches breakage that arrives without a commit (moved tags, expired
+  # upstream artifacts, new Trivy findings). Failures go to #ops through the notify job below.
+  schedule:
+    - cron: "17 9 * * *"   # 06:17 in Brasília
 
 permissions:
   contents: read
@@ -184,3 +188,23 @@ jobs:
         run: trivy fs --scanners secret --exit-code 1 --no-progress .
       - name: Misconfiguration scan (falha em HIGH/CRITICAL fora das exceções do .trivyignore.yaml)
         run: trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore.yaml .
+
+  notify:
+    name: Daily validation alert
+    needs: [terraform, ansible, kubernetes, scripts, security]
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Aviso no Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "::warning::secret DISCORD_WEBHOOK_URL não configurado, sem aviso no Discord"
+            exit 0
+          fi
+          jq -n --arg url "$RUN_URL" \
+            '{content: "🟠 **Validação diária do main falhou**: algo quebrou sem commit novo (tag movida, artefato removido, CVE nova no Trivy). Detalhes: \($url)"}' |
+            curl -sSf -H 'Content-Type: application/json' --data-binary @- "$DISCORD_WEBHOOK_URL" -o /dev/null
