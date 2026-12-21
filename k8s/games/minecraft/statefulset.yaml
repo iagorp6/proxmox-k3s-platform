@@ -29,7 +29,7 @@ spec:
       initContainers:
         - name: users
           # online-mode=false: gera whitelist.json e ops.json com UUIDs offline
-          image: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+          image: python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
           command: ["python", "/scripts/users.py"]
           env:
             - name: PLAYERS
@@ -55,7 +55,7 @@ spec:
               readOnly: true
         - name: auth-messages
           # mensagens do EasyAuth em português (config/EasyAuth/translation.conf)
-          image: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+          image: python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
           command: ["python", "/scripts/easyauth.py"]
           securityContext:
             allowPrivilegeEscalation: false
@@ -76,7 +76,7 @@ spec:
               readOnly: true
       containers:
         - name: server
-          image: itzg/minecraft-server:java21@sha256:883a9884c3bdd131fe702aa950adeafc94938d165453518331d9a1d02fb4d9ee
+          image: itzg/minecraft-server:java21@sha256:2bb7b8bd86288053939acaf1137960ea03e4f8194b667a8427a124e8d8aa0992
           env:
             - name: EULA
               value: "TRUE"
@@ -149,7 +149,7 @@ spec:
             - name: data
               mountPath: /data
         - name: exporter
-          image: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+          image: python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
           command: ["python", "/scripts/exporter.py"]
           env:
             - name: GAME
