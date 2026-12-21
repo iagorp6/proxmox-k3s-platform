@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: install
-          image: steamcmd/steamcmd:latest@sha256:553638ded90b88ef57245ccddb7281dec4c74ed335e1cada64df9a21dd28d666
+          image: steamcmd/steamcmd:latest@sha256:176fd993ec582d8fcac9563ef6bcbbea0d1a9d502afa8fc4936fd278ec5ed516
           command: ["/bin/bash", "/scripts/install.sh"]
           securityContext:
             allowPrivilegeEscalation: false
@@ -48,7 +48,7 @@ spec:
               mountPath: /scripts
       containers:
         - name: server
-          image: steamcmd/steamcmd:latest@sha256:553638ded90b88ef57245ccddb7281dec4c74ed335e1cada64df9a21dd28d666
+          image: steamcmd/steamcmd:latest@sha256:176fd993ec582d8fcac9563ef6bcbbea0d1a9d502afa8fc4936fd278ec5ed516
           command: ["/bin/bash", "/scripts/start.sh"]
           securityContext:
             runAsNonRoot: true
@@ -105,7 +105,7 @@ spec:
             - name: scripts
               mountPath: /scripts
         - name: exporter
-          image: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+          image: python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
           command: ["python", "/exporter/exporter.py"]
           securityContext:
             runAsNonRoot: true
