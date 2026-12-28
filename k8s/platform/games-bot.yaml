@@ -65,7 +65,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: bot
-          image: ghcr.io/iagorp6/games-bot:5971f9781d0e@sha256:e846d92118a753777496c546b6dd0c1ccdec2e39eb4ef3c5f4418373baffeb1f
+          image: ghcr.io/iagorp6/games-bot:e33eacbded0e@sha256:51cc9a57a91f5a95e0659f937c03be26ab8282ce81991b8f956adb72204248cb
           env:
             - name: HOME           # cache do kubectl e config do git num volume gravável
               value: /work
